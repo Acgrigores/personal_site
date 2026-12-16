@@ -3,15 +3,50 @@ let galleryData = [];
 const track = document.getElementById('gallery-track');
 const navbar = document.getElementById('navbar');
 
+// Populate stanchions and ropes across the full scrollable width of #gallery-track
+let lastRopeCount = 0;
+function updateStanchions() {
+    if (!track) return;
+    const ropeContainer = track.querySelector('.rope-container');
+    if (!ropeContainer) return;
+
+    const ROPE_SPACING_PX = 240;
+    const numRopes = Math.max(6, Math.round(track.scrollWidth / ROPE_SPACING_PX));
+    if (numRopes === lastRopeCount) return;
+    lastRopeCount = numRopes;
+
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i <= numRopes; i++) {
+        const post = document.createElement('div');
+        post.className = 'post';
+        const postBase = document.createElement('div');
+        postBase.className = 'post-base';
+        post.appendChild(postBase);
+        fragment.appendChild(post);
+
+        if (i < numRopes) {
+            const rope = document.createElement('div');
+            rope.className = 'rope';
+            fragment.appendChild(rope);
+        }
+    }
+    ropeContainer.replaceChildren(fragment);
+}
+
 // Fetch static data from JSON file and build the DOM
 async function initGallery() {
     try {
-        const response = await fetch('./gallery.json');
+        const response = await fetch('./gallery.json', { cache: 'no-cache' });
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
         galleryData = await response.json();
         buildGalleryDOM();
+        updateStanchions();
+
+        if (track && typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(updateStanchions).observe(track);
+        }
         
         // Listen to scroll events on the track container once it's populated
         if (track) {
@@ -34,7 +69,7 @@ function getItemImage(item) {
 }
 
 function buildGalleryDOM() {
-    galleryData.forEach(section => {
+    galleryData.forEach((section, sectionIndex) => {
         const link = document.createElement('a');
         link.innerText = section.title;
         link.onclick = () => {
@@ -49,6 +84,19 @@ function buildGalleryDOM() {
         const sectionDiv = document.createElement('div');
         sectionDiv.className = 'gallery-section';
         sectionDiv.id = section.id;
+
+        // Walnut Architectural Pilasters framing each gallery bay
+        const leftPilaster = document.createElement('div');
+        leftPilaster.className = 'wall-pilaster wall-pilaster-left';
+        leftPilaster.setAttribute('aria-hidden', 'true');
+        sectionDiv.appendChild(leftPilaster);
+
+        if (sectionIndex === galleryData.length - 1) {
+            const rightPilaster = document.createElement('div');
+            rightPilaster.className = 'wall-pilaster wall-pilaster-right';
+            rightPilaster.setAttribute('aria-hidden', 'true');
+            sectionDiv.appendChild(rightPilaster);
+        }
 
         // Title
         const floatTitle = document.createElement('div');
@@ -86,6 +134,7 @@ function buildGalleryDOM() {
             `;
 
             artPiece.innerHTML = `
+                <div class="picture-light" aria-hidden="true"><div class="picture-light-bar"></div></div>
                 <a href="${finalHref}" ${target} class="frame">
                     ${hintHTML}
                     ${mediaHTML}
@@ -261,30 +310,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Movement & state variables
   const MAX_SPEED = 1.2;
-  let targetWorldX = catWorldX;
+  function getCatHalfWidth() {
+    return (cat.offsetWidth || 120) / 2;
+  }
+
+  function getCatCenterX() {
+    return catWorldX + getCatHalfWidth();
+  }
+
+  let targetWorldX = getCatCenterX();
 
   let moveTimeout = null;
   let initialMouseSide = null;
   let pendingTargetWorldX = null;
+  let lastMouseClientX = null;
 
-  // Calculate cursor's true world X position across viewport & inner track scrolls
-  function getEventWorldX(e) {
-    const trackScroll = trackEl.scrollLeft || 0;
-    const windowScroll = window.pageXOffset || document.documentElement.scrollLeft || 0;
+  // Calculate cursor's true world X position in trackEl's coordinate space across any scroll container
+  function getWorldXFromClientX(clientX) {
     const trackRect = trackEl.getBoundingClientRect();
-    
-    // If track is an internal scrollable container:
-    if (trackEl !== document.body && trackEl.scrollWidth > trackEl.clientWidth) {
-      return e.clientX - trackRect.left + trackScroll;
-    }
-    // If window/document handles the scroll:
-    return e.clientX + windowScroll;
+    const trackScroll = trackEl.scrollLeft || 0;
+    return clientX - trackRect.left + trackScroll;
   }
 
-  // Mouse move listener
-  window.addEventListener("mousemove", (e) => {
-    const currentWorldMouseX = getEventWorldX(e);
-    const currentSide = currentWorldMouseX < catWorldX ? "left" : "right";
+  function updatePendingTarget(clientX) {
+    const currentWorldMouseX = getWorldXFromClientX(clientX);
+    const currentSide = currentWorldMouseX < getCatCenterX() ? "left" : "right";
 
     if (moveTimeout) {
       // If mouse crosses to the opposite side of the cat before 3s, abort
@@ -304,7 +354,7 @@ document.addEventListener("DOMContentLoaded", () => {
           targetWorldX = pendingTargetWorldX;
 
           // Face target direction
-          if (targetWorldX < catWorldX) {
+          if (targetWorldX < getCatCenterX()) {
             cat.classList.add("facing-left");
             cat.classList.remove("facing-right");
           } else {
@@ -315,11 +365,24 @@ document.addEventListener("DOMContentLoaded", () => {
         moveTimeout = null;
       }, 3000); // 3-second delay
     }
+  }
+
+  // Mouse move listener
+  window.addEventListener("mousemove", (e) => {
+    lastMouseClientX = e.clientX;
+    updatePendingTarget(lastMouseClientX);
   });
+
+  // Keep pending target aligned with the cursor's true world position if the user scrolls
+  window.addEventListener("scroll", () => {
+    if (moveTimeout && lastMouseClientX !== null) {
+      updatePendingTarget(lastMouseClientX);
+    }
+  }, { passive: true, capture: true });
 
   // Animation Loop (Moves in World Coordinates)
   function animateCat() {
-    const dx = targetWorldX - catWorldX;
+    const dx = targetWorldX - getCatCenterX();
 
     if (Math.abs(dx) > 1.5) {
       if (!isMoving) {

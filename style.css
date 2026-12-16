@@ -1,5 +1,5 @@
 :root {
-    --wall-color: #5e7b60;        
+    --wall-color: #264635;        
     --base-dark: #1B3B2B;         
     --accent-gold: #E5C07B;       
     --muted-slate: #8CA399;       
@@ -8,7 +8,7 @@
     --ornate-gold: #D4AF37;       
     
     --rope-red: #8CA399;          
-    --text-gold: #1B3B2B;         
+    --text-gold: #173324;         
 }
 
 /* --- Viewport & Global Reset --- */
@@ -163,7 +163,22 @@ nav a:hover {
     padding-left: 15vw;
     position: relative;
     padding-right: 45vw;
-    background: linear-gradient(to bottom, var(--wall-color) 0%, #3e443c 100%);
+    background:
+        linear-gradient(
+            to bottom,
+            #1a0f0a 0px,
+            #3d2518 6px,
+            #26150d 14px,
+            #160b06 17px,
+            rgba(0, 0, 0, 0.42) 26px,
+            transparent 42px
+        ),
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(46, 84, 64, 0.25) 0%,
+            rgba(16, 33, 24, 0.35) 100%
+        ),
+        linear-gradient(to bottom, #2a4c3a 0%, #213d2e 58%, #15281e 100%);
 }
 
 .gallery-section {
@@ -178,13 +193,30 @@ nav a:hover {
     background: transparent; 
 }
 
+/* Recessed Architectural Wall Molding per Gallery Bay */
+.gallery-section::after {
+    content: '';
+    position: absolute;
+    top: 44px;
+    left: 72px;
+    right: 72px;
+    bottom: 104px;
+    border: 2px solid rgba(18, 36, 26, 0.75);
+    box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+        0 1px 0 rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+    z-index: 0;
+}
+
 .section-floating-title {
     position: relative; 
     margin-bottom: 45px; 
     align-self: flex-start; 
     font-size: 3.5rem;
     color: var(--text-gold); 
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
     font-family: 'Impact', sans-serif;
     text-transform: uppercase;
     white-space: nowrap;
@@ -222,18 +254,18 @@ nav a:hover {
     left: 50%;
     transform: translateX(-50%);
     width: 600px; 
-    height: 190px; 
+    height: 210px; 
     background: conic-gradient(
         from 110deg at 50% 0%,
         transparent 0deg,
         rgba(254, 241, 201, 0.0) 5deg,      
-        rgba(254, 241, 201, 0.35) 45deg,    
-        rgba(254, 241, 201, 0.35) 95deg,    
+        rgba(254, 241, 201, 0.48) 45deg,    
+        rgba(254, 241, 201, 0.48) 95deg,    
         rgba(254, 241, 201, 0.0) 135deg,    
         transparent 140deg
     );
-    -webkit-mask-image: linear-gradient(to bottom, black 20%, transparent 90%);
-    mask-image: linear-gradient(to bottom, black 20%, transparent 90%);
+    -webkit-mask-image: linear-gradient(to bottom, black 25%, transparent 92%);
+    mask-image: linear-gradient(to bottom, black 25%, transparent 92%);
     filter: blur(5px); 
     pointer-events: none;
     
@@ -259,6 +291,95 @@ nav a:hover {
     position: relative;
     width: auto; 
     min-width: 220px;
+}
+
+/* --- Two-Row Grid Layout for Projects & Awards Sections --- */
+#Projects,
+#Awards {
+    padding-top: 68px;
+}
+
+#Projects .section-floating-title,
+#Awards .section-floating-title {
+    margin-bottom: 16px;
+}
+
+#Projects .art-group,
+#Awards .art-group {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    column-gap: 90px;
+    row-gap: 14px;
+    align-items: start;
+    align-content: start;
+    height: auto;
+}
+
+#Projects .frame img,
+#Projects .frame video,
+#Awards .frame img,
+#Awards .frame video {
+    max-height: calc(14vh - 16px);
+    min-height: 64px;
+    width: auto;
+}
+
+#Projects .plaque,
+#Awards .plaque {
+    box-sizing: border-box;
+    margin-top: 8px;
+    padding: 8px 12px;
+    max-height: 13vh;
+}
+
+#Projects .plaque h3,
+#Awards .plaque h3 {
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    padding-bottom: 4px;
+}
+
+#Projects .plaque p,
+#Awards .plaque p {
+    font-size: 0.75rem;
+    line-height: 1.35;
+}
+
+/* --- Work Experience: Stack last two items into one column --- */
+#Work {
+    padding-top: 76px;
+}
+
+#Work .section-floating-title {
+    margin-bottom: 18px;
+}
+
+#Work .art-group {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    column-gap: 120px;
+    row-gap: 12px;
+    align-items: start;
+    align-content: start;
+    height: auto;
+}
+
+#Work .art-piece:nth-child(-n+3) {
+    grid-row: 1 / span 2;
+}
+
+#Work .art-piece:nth-child(n+4) .frame img {
+    max-height: calc(15vh - 18px);
+    min-height: 70px;
+    width: auto;
+}
+
+#Work .art-piece:nth-child(n+4) .plaque {
+    margin-top: 8px;
+    padding: 8px 12px;
+    max-height: 11vh;
 }
 /* --- Slimmer Baroque Frame with Aligned Corners --- */
 .frame {
@@ -451,7 +572,7 @@ nav a:hover {
 
 /* --- Stanchions & Barrier --- */
 .stanchion-barrier {
-    position: fixed;
+    position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
@@ -462,49 +583,17 @@ nav a:hover {
     box-shadow: none;
 }
 
-body::before {
+#gallery-track::after {
     content: '';
-    position: fixed;
-    bottom: 3.5vh; 
-    left: 0;
-    width: 100%;
-    height: 24px;
-    background: linear-gradient(
-        to bottom,
-        #1a0f0a 0%,     
-        #4d3122 10%,    
-        #2d1a12 30%,    
-        #1f110a 80%,    
-        #3f271a 100%    
-    );
-    border-top: 1px solid rgba(229, 192, 123, 0.2); 
-    box-shadow: 
-        0 -6px 12px rgba(0, 0, 0, 0.4),
-        0 2px 4px rgba(0, 0, 0, 0.5);
-    z-index: 5; 
-    pointer-events: none;
-}
-
-body::after {
-    content: '';
-    position: fixed;
+    position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 3.5vh;
-    background: 
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.1) 30%, transparent 100%),
-        repeating-linear-gradient(
-            90deg,
-            #2d1a12 0px,                                         
-            #2d1a12 2px,                                         
-            #3f271a 2px,                                         
-            #4d3122 30px,                                        
-            #362015 58px,                                        
-            #2d1a12 60px                                         
-        );
-    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5);
-    z-index: 4; 
+    height: calc(3.5vh + 24px);
+    background: url('src/floor.png') repeat-x bottom left;
+    background-size: auto 100%;
+    box-shadow: 0 -6px 12px rgba(0, 0, 0, 0.4);
+    z-index: 4;
     pointer-events: none;
 }
 
@@ -521,6 +610,8 @@ body::after {
     left: 0;
     width: 100%;
     height: 110px;
+    padding: 0 24px;
+    box-sizing: border-box;
     display: flex;
     justify-content: space-around;
     align-items: flex-end; 
@@ -530,6 +621,7 @@ body::after {
 .post {
     width: 14px;
     height: 85px;
+    flex-shrink: 0;
     background: linear-gradient(
         to right, 
         #5a3d16 0%, 
@@ -849,4 +941,171 @@ body::after {
 .gallery-section.active-light .art-piece .frame,
 .gallery-section.active-light .art-piece .plaque {
     filter: brightness(1) contrast(1) saturate(1);
+}
+
+/* --- Walnut Architectural Pilasters --- */
+.wall-pilaster {
+    position: absolute;
+    top: 16px;
+    bottom: 3.5vh;
+    width: 64px;
+    pointer-events: none;
+    z-index: 1;
+    background:
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.55) 0%,
+            transparent 12%,
+            transparent 88%,
+            rgba(0, 0, 0, 0.55) 100%
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #26150d 0px,
+            #3d2417 4px,
+            #1e100a 8px,
+            #341e13 11px
+        );
+    border-left: 1px solid #160b06;
+    border-right: 1px solid #160b06;
+    box-shadow:
+        -8px 0 18px rgba(0, 0, 0, 0.45),
+        8px 0 18px rgba(0, 0, 0, 0.45);
+}
+
+.wall-pilaster-left {
+    left: -32px;
+}
+
+.wall-pilaster-right {
+    right: -32px;
+}
+
+/* Walnut Pilaster Stepped Capital */
+.wall-pilaster::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -8px;
+    right: -8px;
+    height: 36px;
+    background: linear-gradient(
+        to bottom,
+        #4e3020 0%,
+        #2b180f 28%,
+        #3f2518 55%,
+        #20110a 85%,
+        #140a06 100%
+    );
+    border: 1px solid #160b06;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Walnut Pilaster Base Plinth */
+.wall-pilaster::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -7px;
+    right: -7px;
+    height: 74px;
+    background: linear-gradient(
+        to bottom,
+        #4e3020 0%,
+        #2d1910 22%,
+        #3b2316 60%,
+        #1d1009 100%
+    );
+    border: 1px solid #160b06;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* --- Brass Picture Lights --- */
+.picture-light {
+    position: relative;
+    width: 148px;
+    height: 20px;
+    margin-bottom: 24px;
+    pointer-events: none;
+    z-index: 3;
+    filter: brightness(0.25) contrast(0.85) saturate(0.7);
+    transition: filter 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Wall Mount Bracket & Stem */
+.picture-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 11px;
+    background: linear-gradient(to right, #5a3d16, #d9b86c, #493110);
+    border-radius: 3px 3px 0 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+/* Brass Light Bar */
+.picture-light-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 9px;
+    border-radius: 5px;
+    background: linear-gradient(
+        to bottom,
+        #8a6523 0%,
+        #f2da91 38%,
+        #c59b41 72%,
+        #5e4114 100%
+    );
+    border: 1px solid #493110;
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 250, 220, 0.6);
+}
+
+/* Warm Downward Light Wash */
+.picture-light::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 175px;
+    background: radial-gradient(
+        ellipse at 50% 0%,
+        rgba(254, 241, 201, 0.42) 0%,
+        rgba(254, 241, 201, 0.16) 45%,
+        rgba(254, 241, 201, 0) 78%
+    );
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.gallery-section.active-light .picture-light {
+    filter: brightness(1) contrast(1) saturate(1);
+}
+
+.gallery-section.active-light .picture-light::after {
+    opacity: 1;
+}
+
+.gallery-section.active-light .picture-light-bar {
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.65),
+        0 4px 14px rgba(254, 241, 201, 0.45),
+        inset 0 1px 1px rgba(255, 250, 220, 0.8);
+}
+
+/* Keep compact 2-row grids uncrowded */
+#Projects .picture-light,
+#Awards .picture-light,
+#Work .art-piece:nth-child(n+4) .picture-light {
+    display: none;
 }

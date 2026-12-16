@@ -20,6 +20,23 @@
     "ropeColor": "#8CA399",
     "items": [
       {
+        "id": "sow-good-games",
+        "src": "./src/sowgoodgames.png",
+        "bigSrc": "../big-src/sowgoodgames.png",
+        "title": "Co-Founder, Sow Good Games LLC",
+        "details": "October 2026–Present. Game design, software engineering, and end-to-end game implementation.",
+        "link": "work.html#sow-good-games",
+        "paragraphs": [
+          "I am the Co-Founder of Sow Good Games LLC (October 2026–Present), where I work on designing and building our game from the ground up.",
+          "Accomplishments:"
+        ],
+        "achievements": [
+          "Co-founded Sow Good Games LLC to design, engineer, and ship original interactive game experiences.",
+          "Designed core gameplay systems, player interactions, and visual presentation.",
+          "Implemented game mechanics, application architecture, and user-facing features end-to-end."
+        ]
+      },
+      {
         "id": "google-swe",
         "src": "./src/google.png",
         "bigSrc": "../big-src/google.png",
@@ -137,6 +154,22 @@
     "ropeColor": "#E5C07B",
     "items": [
       {
+        "id": "planner",
+        "src": "./src/planner.png",
+        "bigSrc": "../big-src/planner.png",
+        "title": "Personal Planning Web App",
+        "tags": "Web App, NFC Integration",
+        "details": "Personal planning web application with NFC chip integration.",
+        "link": "projects.html#planner",
+        "paragraphs": [
+          "A personal planning web application with NFC chip integration, built to organize daily schedules, habits, assignments, routines, and projects."
+        ],
+        "achievements": [
+          "Integrated NFC chip support for quick physical-to-digital interactions.",
+          "Designed a custom interface featuring schedule tracking, habit grids, assignments, and project management."
+        ]
+      },
+      {
         "id": "subwaysurfers",
         "src": "./src/subwaysurfers.gif",
         "bigSrc": "../big-src/subwaysurfers.mp4",
@@ -152,23 +185,6 @@
         "achievements": [
           "Designed and implemented the user interface.",
           "Worked with HTML/CSS/JS, MediaPipe, Canvas 2D API, and WebRTC."
-        ]
-      },
-      {
-        "id": "google",
-        "src": "./src/cc.png",
-        "bigSrc": "../big-src/cc.png",
-        "title": "Android Calling Card",
-        "tags": "Kotlin, Jetpack Compose, Design Docs, Data Services, State Management",
-        "details": "Intern Project. Kotlin, Jetpack Compose, Design Docs, Data Services, State Management.",
-        "link": "projects.html#google",
-        "paragraphs": [
-          "As part of my software engineering internship at Google, I end-to-end engineered a feature for Android's Calling Card."
-        ],
-        "achievements": [
-          "Designed and implemented an internal Material Color Utilities API that allows developers to find contrasting text on top of images, making it easier to support accessibility goals for ~800 million colorblind and low-vision users.",
-          "Used the utilities API to build contrasting \"smart colors\" that dynamically match the hue of user images for the Android Calling Card—a feature used by 600 million daily active users and 7 billion daily calls.",
-          "Collaborated end-to-end with UX designers and tech leads to navigate Google's multi-billion-line codebase, writing production-level code with a focus on multi-threading, state management, and data services."
         ]
       },
       {
@@ -333,6 +349,20 @@
     "ropeColor": "#1B3B2B",
     "items": [
       {
+        "id": "codeada",
+        "src": "./src/codeada.png",
+        "bigSrc": "../big-src/codeada.png",
+        "title": "UIUC Code Ada — Field to Future Track Winner",
+        "details": "Won the Field to Future (Agriculture & Sustainability) track at UIUC's Code Ada hackathon.",
+        "link": "awards.html#codeada",
+        "paragraphs": [
+          "Won 1st place in the Field to Future (Agriculture & Sustainability) track at UIUC's Code Ada hackathon, sponsored by Bayer."
+        ],
+        "achievements": [
+          "Awarded top project in the Field to Future track focused on environmental solutions, smart farming, food security, climate tech, and resource conservation."
+        ]
+      },
+      {
         "id": "nmsc",
         "src": "./src/nmsc.png",
         "bigSrc": "../big-src/nmsc.png",
@@ -434,34 +464,6 @@
     "title": "Media & Press",
     "ropeColor": "#E5C07B",
     "items": [
-      {
-        "id": "media-android-auto-1",
-        "src": "./src/pa.png",
-        "title": "Android Auto Dashboard Redesign Feature (PhoneArena)",
-        "details": "July 2026. Coverage on a Android Auto media card update made during my Google SWE internship.",
-        "link": "https://www.phonearena.com/news/android-autos-dashboard-could-be-getting-a-serious-glow-up_id181882"
-      },
-      {
-        "id": "media-android-auto-2",
-        "src": "./src/ap.png",
-        "title": "Android Auto Visual Upgrade Coverage (Android Police)",
-        "details": "July 2026. Android Auto media card coverage.",
-        "link": "https://www.androidpolice.com/android-auto-dashboard-media-player-redesign/"
-      },
-      {
-        "id": "media-android-auto-3",
-        "src": "./src/autoevolution.png",
-        "title": "Android Auto Media App Card Rollout (autoevolution)",
-        "details": "May 2026. Android Auto media card coverage.",
-        "link": "https://www.autoevolution.com/news/google-starts-rolling-out-an-unannounced-android-auto-feature-ahead-of-its-big-2026-update-270632.html"
-      },
-      {
-        "id": "media-calling-cards",
-        "src": "./src/t3.png",
-        "title": "Android Calling Cards Style Upgrade Feature (T3)",
-        "details": "August 2025. Feature breakdown of custom Calling Cards in Phone by Google, which I worked on during my ASDI internship.",
-        "link": "https://www.t3.com/tech/phones/your-android-phone-is-getting-a-style-upgrade-with-more-than-a-hint-of-iphone"
-      },
       {
         "id": "media-google-intern-1",
         "src": "./src/instagram.png",
